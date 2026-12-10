@@ -12,13 +12,15 @@ sudo apt dist-upgrade -y
 sudo apt install -y \
   apt-transport-https \
   ca-certificates \
-  universal-ctags \
   curl \
   dnsutils \
   git \
   gnupg2 \
+  jq \
   libterm-readkey-perl \
   rcm \
+  universal-ctags \
+  unzip \
   wget
 
 # Install private SSH key
