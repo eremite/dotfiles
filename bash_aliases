@@ -52,6 +52,13 @@ fi
 # https://docs.github.com/en/authentication/managing-commit-signature-verification/telling-git-about-your-signing-key#telling-git-about-your-gpg-key
 export GPG_TTY=$(tty)
 
+# Copy to clipboard like this: cat file.tt | cb
+cb() {
+  local data
+  data=$(base64 | tr -d '\n')
+  printf '\e]52;c;%s\a' "$data"
+}
+
 curl --silent --max-time 0.01 http://169.254.169.254/latest/meta-data/instance-id > /dev/null
 if [ $? -eq 0 ]; then
   export META_DIRECTORY="/tmp/meta/"
